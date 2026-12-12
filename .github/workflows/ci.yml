@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate bucket manifests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $files = @(Get-ChildItem -Path bucket -Filter *.json -File)
+          if ($files.Count -eq 0) { throw 'No bucket manifests found.' }
+          foreach ($file in $files) {
+            $manifest = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+            foreach ($field in 'version', 'description', 'homepage', 'license', 'url', 'hash', 'extract_dir') {
+              if (-not $manifest.$field) { throw "$($file.Name): missing field $field" }
+            }
+            if ($manifest.hash -notmatch '^[a-fA-F0-9]{64}$') { throw "$($file.Name): invalid sha256" }
+            if (-not $manifest.checkver -or -not $manifest.autoupdate) { throw "$($file.Name): checkver/autoupdate missing" }
+          }
+          Write-Host "Validated $($files.Count) manifest(s)."

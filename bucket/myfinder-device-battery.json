@@ -1,0 +1,32 @@
+{
+  "version": "1.4.3",
+  "description": "Portable multi-brand wireless mouse, keyboard, headset and gamepad battery monitor for Windows 10/11 x64.",
+  "homepage": "https://github.com/iceblyte/portable-releases",
+  "license": "AGPL-3.0-only",
+  "notes": [
+    "Locally modified offline build: automatic update checks and network feedback are disabled.",
+    "Optional start at login: create a shortcut in shell:startup pointing to %USERPROFILE%\\scoop\\apps\\myfinder-device-battery\\current\\outputs\\AtkMouseBattery.exe",
+    "License: AGPL-3.0-only. The corresponding source archive is published with the release assets."
+  ],
+  "url": "https://github.com/iceblyte/portable-releases/releases/download/myfinder-device-battery-v1.4.3/myfinder-device-battery-v1.4.3-windows-x64-offline.zip",
+  "hash": "6957b23c34eba291cabb65547209846d6a44ce572c921b1e4ae39b4ad209fc41",
+  "extract_dir": "myfinder-device-battery-v1.4.3-windows-x64",
+  "shortcuts": [
+    [
+      "outputs\\AtkMouseBattery.exe",
+      "MyFinder Device Battery"
+    ]
+  ],
+  "checkver": {
+    "url": "https://github.com/iceblyte/portable-releases/releases.atom",
+    "regex": "myfinder-device-battery-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/iceblyte/portable-releases/releases/download/myfinder-device-battery-v$version/myfinder-device-battery-v$version-windows-x64-offline.zip",
+    "hash": {
+      "url": "https://github.com/iceblyte/portable-releases/releases/download/myfinder-device-battery-v$version/SHA256SUMS.txt",
+      "regex": "([a-fA-F0-9]{64})\\s+$basename"
+    },
+    "extract_dir": "myfinder-device-battery-v$version-windows-x64"
+  }
+}
