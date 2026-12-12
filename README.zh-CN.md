@@ -1,0 +1,50 @@
+# Scoop Bucket
+
+[English](README.md) | 简体中文
+
+个人 Scoop bucket，用于存放由 [portable-releases](https://github.com/iceblyte/portable-releases) 构建、重打包或修补的便携版 Windows 软件。
+
+## 仓库
+
+- Scoop bucket（本仓库）：https://github.com/iceblyte/scoop-bucket
+- 发布资产与溯源信息：https://github.com/iceblyte/portable-releases
+
+本仓库只负责分发清单：只包含 Scoop manifest 和校验，不存放二进制，也不存放个人配置。
+
+## 使用
+
+```powershell
+scoop bucket add iceblyte https://github.com/iceblyte/scoop-bucket
+scoop install iceblyte/myfinder-device-battery
+```
+
+更新或卸载：
+
+```powershell
+scoop update iceblyte/myfinder-device-battery
+scoop uninstall iceblyte/myfinder-device-battery
+```
+
+## 可用清单
+
+| 清单 | 说明 |
+| --- | --- |
+| `myfinder-device-battery` | MyFinder Device Battery 1.4.3 的 Windows 10/11 x64 便携离线构建 |
+
+## 开机自启（可选）
+
+Scoop 不管理开机启动项。如需开机启动，请在 `shell:startup` 中创建指向以下路径的快捷方式：
+
+```text
+%USERPROFILE%\scoop\apps\myfinder-device-battery\current\outputs\AtkMouseBattery.exe
+```
+
+使用 `current` junction 可以让快捷方式在 `scoop update` 后继续有效。之后也可以在 **任务管理器 → 启动应用** 中禁用。
+
+## 发布资产
+
+安装包（`.zip`）、`SHA256SUMS.txt` 以及（许可证要求时）对应源码归档发布在 [portable-releases](https://github.com/iceblyte/portable-releases)。资产 tag 遵循 `<app>-v<version>` 格式，例如 `myfinder-device-battery-v1.4.3`。
+
+## 许可证与溯源
+
+每个 manifest 保留上游许可证。本 bucket 只分发许可证允许再分发的构建，并保留上游声明。对于 AGPL 许可的软件，对应源码归档必须与二进制一起发布；manifest 的 notes 中会指向该归档。

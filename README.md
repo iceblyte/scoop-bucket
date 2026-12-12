@@ -1,8 +1,18 @@
 # Scoop Bucket
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 Personal Scoop bucket for portable Windows applications that are built, repackaged or
 patched in the companion [portable-releases](https://github.com/iceblyte/portable-releases)
 repository.
+
+## Repositories
+
+- Scoop bucket (this repository): https://github.com/iceblyte/scoop-bucket
+- Release assets and provenance: https://github.com/iceblyte/portable-releases
+
+This repository is distribution-only: it contains Scoop manifests and validation, not
+binaries or personal configuration.
 
 ## Usage
 
