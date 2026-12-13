@@ -10,7 +10,7 @@
     "This build does not use the built-in updater; Scoop manages updates."
   ],
   "url": "https://github.com/iceblyte/portable-releases/releases/download/autosignbjmf-v1.3.0/autosignbjmf-v1.3.0-windows-x64.zip",
-  "hash": "e862f4b8379b64311ea2bb2decb2efcde688b19ee8669999a3d95a9e3f16535e",
+  "hash": "f08dc9a4c71b553fd3271923a25bce41a9ee01d27c98617d420cd85de027b817",
   "extract_dir": "autosignbjmf-v1.3.0-windows-x64",
   "shortcuts": [
     [
