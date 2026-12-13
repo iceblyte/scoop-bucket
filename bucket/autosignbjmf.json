@@ -4,7 +4,7 @@
   "homepage": "https://github.com/iceblyte/AutoSignBJMF",
   "license": "MIT",
   "notes": [
-    "Data is stored in %USERPROFILE%\\AutoSignBJMF\\ and survives scoop updates.",
+    "Data is stored in the Scoop persist directory: %USERPROFILE%\\scoop\\persist\\autosignbjmf\\data (or your custom Scoop root).",
     "Start at login is enabled on first run via a Start Menu Startup shortcut; disable it in Settings.",
     "Update with: scoop update autosignbjmf",
     "This build does not use the built-in updater; Scoop manages updates."
@@ -12,6 +12,7 @@
   "url": "https://github.com/iceblyte/portable-releases/releases/download/autosignbjmf-v1.3.0/autosignbjmf-v1.3.0-windows-x64.zip",
   "hash": "f08dc9a4c71b553fd3271923a25bce41a9ee01d27c98617d420cd85de027b817",
   "extract_dir": "autosignbjmf-v1.3.0-windows-x64",
+  "persist": "data",
   "shortcuts": [
     [
       "AutoSignBJMF.exe",

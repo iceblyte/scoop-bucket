@@ -54,7 +54,9 @@ create a shortcut in `shell:startup` that points to:
 Using the `current` junction keeps the shortcut valid after `scoop update`.
 You can also disable it later from **Task Manager → Startup apps**.
 
-`autosignbjmf` manages its own Start Menu Startup shortcut on first run (enabled by
+`autosignbjmf` uses `persist: data`, so its configuration and logs live in
+`%USERPROFILE%\scoop\persist\autosignbjmf\data` (or the custom Scoop root) and survive
+`scoop update`. It manages its own Start Menu Startup shortcut on first run (enabled by
 default, removable in Settings). The manifest's `pre_uninstall` removes that shortcut
 when the app is uninstalled with Scoop.
 

@@ -49,7 +49,7 @@ Scoop 不管理开机启动项。如需开机启动，请在 `shell:startup` 中
 
 使用 `current` junction 可以让快捷方式在 `scoop update` 后继续有效。之后也可以在 **任务管理器 → 启动应用** 中禁用。
 
-`autosignbjmf` 首次运行会自己创建开始菜单启动快捷方式（默认开启，可在设置中关闭）；manifest 的 `pre_uninstall` 会在 Scoop 卸载时删除该快捷方式。
+`autosignbjmf` 使用 `persist: data`，配置与日志存放在 `%USERPROFILE%\scoop\persist\autosignbjmf\data`（或自定义 Scoop 根目录），`scoop update` 不会覆盖。首次运行会自己创建开始菜单启动快捷方式（默认开启，可在设置中关闭）；manifest 的 `pre_uninstall` 会在 Scoop 卸载时删除该快捷方式。
 
 ## 发布资产
 
