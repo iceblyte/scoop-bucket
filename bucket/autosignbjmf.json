@@ -1,0 +1,36 @@
+{
+  "version": "1.3.0",
+  "description": "Windows desktop auto sign-in client for 班级魔方 (GPS check-in, tray resident, multi-account).",
+  "homepage": "https://github.com/iceblyte/AutoSignBJMF",
+  "license": "MIT",
+  "notes": [
+    "Data is stored in %USERPROFILE%\\AutoSignBJMF\\ and survives scoop updates.",
+    "Start at login is enabled on first run via a Start Menu Startup shortcut; disable it in Settings.",
+    "Update with: scoop update autosignbjmf",
+    "This build does not use the built-in updater; Scoop manages updates."
+  ],
+  "url": "https://github.com/iceblyte/portable-releases/releases/download/autosignbjmf-v1.3.0/autosignbjmf-v1.3.0-windows-x64.zip",
+  "hash": "e862f4b8379b64311ea2bb2decb2efcde688b19ee8669999a3d95a9e3f16535e",
+  "extract_dir": "autosignbjmf-v1.3.0-windows-x64",
+  "shortcuts": [
+    [
+      "AutoSignBJMF.exe",
+      "班级魔方自动签到"
+    ]
+  ],
+  "pre_uninstall": [
+    "if (Test-Path -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\AutoSignBJMF.lnk\") { Remove-Item -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\AutoSignBJMF.lnk\" -Force }"
+  ],
+  "checkver": {
+    "url": "https://github.com/iceblyte/portable-releases/releases.atom",
+    "regex": "autosignbjmf-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/iceblyte/portable-releases/releases/download/autosignbjmf-v$version/autosignbjmf-v$version-windows-x64.zip",
+    "hash": {
+      "url": "https://github.com/iceblyte/portable-releases/releases/download/autosignbjmf-v$version/SHA256SUMS.txt",
+      "regex": "([a-fA-F0-9]{64})\\s+$basename"
+    },
+    "extract_dir": "autosignbjmf-v$version-windows-x64"
+  }
+}

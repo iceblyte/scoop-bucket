@@ -29,7 +29,15 @@ scoop uninstall iceblyte/myfinder-device-battery
 
 | 清单 | 说明 |
 | --- | --- |
+| `autosignbjmf` | 班级魔方自动签到 1.3.0，Windows 10/11 x64（托盘常驻、GPS 定位签到） |
 | `myfinder-device-battery` | MyFinder Device Battery 1.4.3 的 Windows 10/11 x64 便携离线构建 |
+
+`autosignbjmf` 示例：
+
+```powershell
+scoop install iceblyte/autosignbjmf
+scoop update iceblyte/autosignbjmf
+```
 
 ## 开机自启（可选）
 
@@ -40,6 +48,8 @@ Scoop 不管理开机启动项。如需开机启动，请在 `shell:startup` 中
 ```
 
 使用 `current` junction 可以让快捷方式在 `scoop update` 后继续有效。之后也可以在 **任务管理器 → 启动应用** 中禁用。
+
+`autosignbjmf` 首次运行会自己创建开始菜单启动快捷方式（默认开启，可在设置中关闭）；manifest 的 `pre_uninstall` 会在 Scoop 卸载时删除该快捷方式。
 
 ## 发布资产
 
