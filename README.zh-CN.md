@@ -29,7 +29,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 
 | 清单 | 说明 |
 | --- | --- |
-| `autosignbjmf` | 班级魔方自动签到 1.3.0，Windows 10/11 x64（托盘常驻、GPS 定位签到） |
+| `autosignbjmf` | 班级魔方自动签到 1.3.1，Windows 10/11 x64（托盘常驻、GPS 定位签到） |
 | `myfinder-device-battery` | MyFinder Device Battery 1.4.3 的 Windows 10/11 x64 便携离线构建 |
 
 `autosignbjmf` 示例：
@@ -38,6 +38,16 @@ scoop uninstall iceblyte/myfinder-device-battery
 scoop install iceblyte/autosignbjmf
 scoop update iceblyte/autosignbjmf
 ```
+
+## 开始菜单快捷方式
+
+manifest 的 `shortcuts` 字段会让 Scoop 创建开始菜单快捷方式 `班级魔方自动签到.lnk`：
+
+- 当前用户安装：`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Scoop Apps\`
+- 全局安装（`scoop install -g`）：`%ProgramData%\Microsoft\Windows\Start Menu\Programs\Scoop Apps\`
+
+它指向 `current` junction，`scoop update` 后仍然有效，`scoop uninstall` 会删除。
+这与应用自己在 `Startup`（启动）文件夹里创建的开机自启快捷方式是两回事。
 
 ## 开机自启（可选）
 

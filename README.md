@@ -32,7 +32,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 
 | Manifest | Description |
 | --- | --- |
-| `autosignbjmf` | 班级魔方自动签到 1.3.0 for Windows 10/11 x64 (tray resident, GPS check-in) |
+| `autosignbjmf` | 班级魔方自动签到 1.3.1 for Windows 10/11 x64 (tray resident, GPS check-in) |
 | `myfinder-device-battery` | Portable offline build of MyFinder Device Battery 1.4.3 for Windows 10/11 x64 |
 
 Scoop example for `autosignbjmf`:
@@ -41,6 +41,18 @@ Scoop example for `autosignbjmf`:
 scoop install iceblyte/autosignbjmf
 scoop update iceblyte/autosignbjmf
 ```
+
+## Start Menu shortcut
+
+The manifest's `shortcuts` entry lets Scoop create the Start Menu shortcut
+`班级魔方自动签到.lnk`:
+
+- per-user install: `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Scoop Apps\`
+- global install (`scoop install -g`): `%ProgramData%\Microsoft\Windows\Start Menu\Programs\Scoop Apps\`
+
+It points at the `current` junction, so `scoop update` keeps it valid, and
+`scoop uninstall` removes it. This is separate from the app's own autostart shortcut
+in the `Startup` folder.
 
 ## Start at login (optional)
 
