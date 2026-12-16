@@ -1,0 +1,33 @@
+{
+  "version": "0.1.60",
+  "description": "Open-source IDE inspired by IntelliJ IDEA (portable Windows build).",
+  "homepage": "https://github.com/iceblyte/openidea",
+  "license": "Apache-2.0",
+  "notes": [
+    "Data is stored in the Scoop persist directory: %USERPROFILE%\\scoop\\persist\\openidea\\data (or your custom Scoop root).",
+    "Update with: scoop update openidea",
+    "Updates for this installation are managed by Scoop; the built-in updater does not download installers."
+  ],
+  "url": "https://github.com/iceblyte/portable-releases/releases/download/openidea-v0.1.60/openidea-v0.1.60-windows-x64.zip",
+  "hash": "987e81914a2321fb39616ffb1b159139517805ab05e7468f1a0957dd72bae53a",
+  "extract_dir": "openidea-v0.1.60-windows-x64",
+  "persist": "data",
+  "shortcuts": [
+    [
+      "openidea.exe",
+      "OpenIDEA"
+    ]
+  ],
+  "checkver": {
+    "url": "https://github.com/iceblyte/portable-releases/releases.atom",
+    "regex": "openidea-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/iceblyte/portable-releases/releases/download/openidea-v$version/openidea-v$version-windows-x64.zip",
+    "hash": {
+      "url": "https://github.com/iceblyte/portable-releases/releases/download/openidea-v$version/SHA256SUMS.txt",
+      "regex": "([a-fA-F0-9]{64})\\s+$basename"
+    },
+    "extract_dir": "openidea-v$version-windows-x64"
+  }
+}

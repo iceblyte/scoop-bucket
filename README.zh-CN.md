@@ -31,6 +31,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 | --- | --- |
 | `autosignbjmf` | 班级魔方自动签到 1.3.1，Windows 10/11 x64（托盘常驻、GPS 定位签到） |
 | `myfinder-device-battery` | MyFinder Device Battery 1.4.3 的 Windows 10/11 x64 便携离线构建 |
+| `openidea` | OpenIDEA 0.1.60（开源 IntelliJ IDEA 风格 IDE）Windows x64 版 |
 
 `autosignbjmf` 示例：
 
