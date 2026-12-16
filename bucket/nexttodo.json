@@ -1,0 +1,39 @@
+{
+  "version": "1.0.969",
+  "description": "Task manager built around dependencies, with local mode, sync, widgets and agent access (portable Windows build).",
+  "homepage": "https://github.com/iceblyte/NextTodo",
+  "license": "MIT",
+  "notes": [
+    "Data is stored in the Scoop persist directory: %USERPROFILE%\\scoop\\persist\\nexttodo\\data (or your custom Scoop root).",
+    "Start at login is managed in Settings through a Startup folder shortcut, not the registry.",
+    "The bundled command line is exposed as a Scoop shim: nexttodo",
+    "Update with: scoop update nexttodo",
+    "Updates for this installation are managed by Scoop; the built-in updater only points to scoop update nexttodo."
+  ],
+  "url": "https://github.com/iceblyte/portable-releases/releases/download/nexttodo-v1.0.969/nexttodo-v1.0.969-windows-x64.zip",
+  "hash": "d2c9f2288b743d4b81787393f4713f7db9c79029fa121f2845ea95f566a5a790",
+  "extract_dir": "nexttodo-v1.0.969-windows-x64",
+  "persist": "data",
+  "bin": "bin\\nexttodo.exe",
+  "shortcuts": [
+    [
+      "nexttodo-desktop.exe",
+      "NextTodo"
+    ]
+  ],
+  "pre_uninstall": [
+    "if (Test-Path -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\NextTodo.lnk\") { Remove-Item -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\NextTodo.lnk\" -Force }"
+  ],
+  "checkver": {
+    "url": "https://github.com/iceblyte/portable-releases/releases.atom",
+    "regex": "nexttodo-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/iceblyte/portable-releases/releases/download/nexttodo-v$version/nexttodo-v$version-windows-x64.zip",
+    "hash": {
+      "url": "https://github.com/iceblyte/portable-releases/releases/download/nexttodo-v$version/SHA256SUMS.txt",
+      "regex": "([a-fA-F0-9]{64})\\s+$basename"
+    },
+    "extract_dir": "nexttodo-v$version-windows-x64"
+  }
+}

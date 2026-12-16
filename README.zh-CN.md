@@ -32,6 +32,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 | `autosignbjmf` | 班级魔方自动签到 1.3.1，Windows 10/11 x64（托盘常驻、GPS 定位签到） |
 | `myfinder-device-battery` | MyFinder Device Battery 1.4.3 的 Windows 10/11 x64 便携离线构建 |
 | `openidea` | OpenIDEA 0.1.60（开源 IntelliJ IDEA 风格 IDE）Windows x64 版 |
+| `nexttodo` | NextTodo 1.0.969（以先后关系为核心的待办应用）Windows x64 便携版 |
 
 `autosignbjmf` 示例：
 
@@ -61,6 +62,8 @@ Scoop 不管理开机启动项。如需开机启动，请在 `shell:startup` 中
 使用 `current` junction 可以让快捷方式在 `scoop update` 后继续有效。之后也可以在 **任务管理器 → 启动应用** 中禁用。
 
 `autosignbjmf` 使用 `persist: data`，配置与日志存放在 `%USERPROFILE%\scoop\persist\autosignbjmf\data`（或自定义 Scoop 根目录），`scoop update` 不会覆盖。首次运行会自己创建开始菜单启动快捷方式（默认开启，可在设置中关闭）；manifest 的 `pre_uninstall` 会在 Scoop 卸载时删除该快捷方式。
+
+`nexttodo` 同样使用 `persist: data`（数据位于 `%USERPROFILE%\scoop\persist\nexttodo\data`），可选的登录时启动通过 Startup 文件夹快捷方式实现（不写注册表，在设置中开关，`pre_uninstall` 卸载时清理），并通过 `bin` 把随包的命令行暴露为 `nexttodo` shim。内置检查更新识别 Scoop 安装后只提示使用 `scoop update nexttodo`。
 
 ## 发布资产
 

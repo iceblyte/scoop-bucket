@@ -35,6 +35,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 | `autosignbjmf` | 班级魔方自动签到 1.3.1 for Windows 10/11 x64 (tray resident, GPS check-in) |
 | `myfinder-device-battery` | Portable offline build of MyFinder Device Battery 1.4.3 for Windows 10/11 x64 |
 | `openidea` | OpenIDEA 0.1.60, an open-source IDE inspired by IntelliJ IDEA, for Windows x64 |
+| `nexttodo` | NextTodo 1.0.969, a dependency-based task manager for Windows x64 (portable build) |
 
 Scoop example for `autosignbjmf`:
 
@@ -72,6 +73,12 @@ You can also disable it later from **Task Manager → Startup apps**.
 `scoop update`. It manages its own Start Menu Startup shortcut on first run (enabled by
 default, removable in Settings). The manifest's `pre_uninstall` removes that shortcut
 when the app is uninstalled with Scoop.
+
+`nexttodo` also uses `persist: data` (data at `%USERPROFILE%\scoop\persist\nexttodo\data`),
+keeps its optional start-at-login shortcut in the Startup folder (never the registry; it is
+enabled in Settings and removed by `pre_uninstall`), and exposes its bundled CLI as the
+`nexttodo` shim through `bin`. Its built-in updater detects Scoop and points to
+`scoop update nexttodo`.
 
 ## Release assets
 
