@@ -1,5 +1,5 @@
 {
-  "version": "1.0.969",
+  "version": "1.0.970",
   "description": "Task manager built around dependencies, with local mode, sync, widgets and agent access (portable Windows build).",
   "homepage": "https://github.com/iceblyte/NextTodo",
   "license": "MIT",
@@ -10,9 +10,9 @@
     "Update with: scoop update nexttodo",
     "Updates for this installation are managed by Scoop; the built-in updater only points to scoop update nexttodo."
   ],
-  "url": "https://github.com/iceblyte/portable-releases/releases/download/nexttodo-v1.0.969/nexttodo-v1.0.969-windows-x64.zip",
-  "hash": "d2c9f2288b743d4b81787393f4713f7db9c79029fa121f2845ea95f566a5a790",
-  "extract_dir": "nexttodo-v1.0.969-windows-x64",
+  "url": "https://github.com/iceblyte/portable-releases/releases/download/nexttodo-v1.0.970/nexttodo-v1.0.970-windows-x64.zip",
+  "hash": "0f04bf11c2daf4ad9922112220b2fee349f18c7945a56500719a2379f9ade7c7",
+  "extract_dir": "nexttodo-v1.0.970-windows-x64",
   "persist": "data",
   "bin": "bin\\nexttodo.exe",
   "shortcuts": [

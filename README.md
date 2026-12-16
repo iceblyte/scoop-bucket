@@ -35,7 +35,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 | `autosignbjmf` | 班级魔方自动签到 1.3.1 for Windows 10/11 x64 (tray resident, GPS check-in) |
 | `myfinder-device-battery` | Portable offline build of MyFinder Device Battery 1.4.3 for Windows 10/11 x64 |
 | `openidea` | OpenIDEA 0.1.60, an open-source IDE inspired by IntelliJ IDEA, for Windows x64 |
-| `nexttodo` | NextTodo 1.0.969, a dependency-based task manager for Windows x64 (portable build) |
+| `nexttodo` | NextTodo 1.0.970, a dependency-based task manager for Windows x64 (portable build) |
 
 Scoop example for `autosignbjmf`:
 
