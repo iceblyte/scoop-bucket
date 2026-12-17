@@ -33,6 +33,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 | Manifest | Description |
 | --- | --- |
 | `arke` | Arke 0.13.2, a fast GPU-rendered file explorer for Windows 10/11 x64 (portable build) |
+| `argus` | Argus 0.8.0, a Windows task manager, for Windows 10/11 x64 (portable build) |
 | `autosignbjmf` | 班级魔方自动签到 1.3.3 for Windows 10/11 x64 (tray resident, GPS check-in) |
 | `myfinder-device-battery` | Portable offline build of MyFinder Device Battery 1.4.3 for Windows 10/11 x64 |
 | `openidea` | OpenIDEA 0.1.60, an open-source IDE inspired by IntelliJ IDEA, for Windows x64 |
@@ -87,6 +88,16 @@ entry creates the `Scoop Apps\Arke.lnk` Start menu shortcut. Start at login is o
 implemented in Settings with a Startup folder shortcut (`Arke.lnk`, never the registry), which
 `pre_uninstall` removes on uninstall. Its built-in update check detects Scoop and only points to
 `scoop update arke`. The release assets include the AGPL-3.0 corresponding source archive.
+
+`argus` uses `persist: data`, so settings, history, logs and update cache live in
+`%USERPROFILE%\scoop\persist\argus\data` and survive `scoop update`. The manifest's `shortcuts`
+entry creates the `Scoop Apps\Argus.lnk` Start menu shortcut. Start at login is optional and
+implemented in Settings with a Startup folder shortcut (`Argus.lnk`, never the registry), which
+`pre_uninstall` removes on uninstall. The privileged service, administrator run, task manager
+replacement and kernel sensors are disabled and not promoted in portable/Scoop mode; manually
+enabling them warns that they leave persistent traces outside the app folder. Its built-in update
+check detects Scoop and only shows `scoop update argus`. The release assets include the
+AGPL-3.0-or-later corresponding source archive.
 
 ## Release assets
 

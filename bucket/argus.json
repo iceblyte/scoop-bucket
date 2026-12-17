@@ -1,0 +1,38 @@
+{
+  "version": "0.8.0",
+  "description": "Windows task manager with process, performance, service, startup, connection and history views (portable Windows build).",
+  "homepage": "https://github.com/iceblyte/Argus",
+  "license": "AGPL-3.0-or-later",
+  "notes": [
+    "Data is stored in the Scoop persist directory: %USERPROFILE%\\scoop\\persist\\argus\\data (or your custom Scoop root).",
+    "Start at login is managed in Settings through a Startup folder shortcut (Argus.lnk), not the registry.",
+    "Update with: scoop update argus",
+    "Updates for this installation are managed by Scoop; the built-in updater only points to scoop update argus and does not download updates itself.",
+    "License: AGPL-3.0-or-later. The corresponding source archive is published with the release assets."
+  ],
+  "url": "https://github.com/iceblyte/portable-releases/releases/download/argus-v0.8.0/argus-v0.8.0-windows-x64.zip",
+  "hash": "922cbf54bdac6a1e5e28595a80d4904bb3e79e0c01f58cd34cb6f823f7296ab1",
+  "extract_dir": "argus-v0.8.0-windows-x64",
+  "persist": "data",
+  "shortcuts": [
+    [
+      "argus.exe",
+      "Argus"
+    ]
+  ],
+  "pre_uninstall": [
+    "if (Test-Path -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Argus.lnk\") { Remove-Item -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Argus.lnk\" -Force }"
+  ],
+  "checkver": {
+    "url": "https://github.com/iceblyte/portable-releases/releases.atom",
+    "regex": "argus-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/iceblyte/portable-releases/releases/download/argus-v$version/argus-v$version-windows-x64.zip",
+    "hash": {
+      "url": "https://github.com/iceblyte/portable-releases/releases/download/argus-v$version/SHA256SUMS.txt",
+      "regex": "([a-fA-F0-9]{64})\\s+$basename"
+    },
+    "extract_dir": "argus-v$version-windows-x64"
+  }
+}
