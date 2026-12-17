@@ -1,0 +1,38 @@
+{
+  "version": "0.13.2",
+  "description": "Fast GPU-rendered Windows file explorer with tabs, split view, photos, quick look and local search (portable Windows build).",
+  "homepage": "https://github.com/iceblyte/Arke",
+  "license": "AGPL-3.0-only",
+  "notes": [
+    "Data is stored in the Scoop persist directory: %USERPROFILE%\\scoop\\persist\\arke\\data (or your custom Scoop root).",
+    "Start at login is managed in Settings through a Startup folder shortcut (Arke.lnk), not the registry.",
+    "Update with: scoop update arke",
+    "Updates for this installation are managed by Scoop; the built-in updater points to scoop update arke and does not download updates itself.",
+    "License: AGPL-3.0-only. The corresponding source archive is published with the release assets."
+  ],
+  "url": "https://github.com/iceblyte/portable-releases/releases/download/arke-v0.13.2/arke-v0.13.2-windows-x64.zip",
+  "hash": "648987c3763b3694a7653d17b3dee4a1ed7bf52e71d49d21469a0235153cb5d9",
+  "extract_dir": "arke-v0.13.2-windows-x64",
+  "persist": "data",
+  "shortcuts": [
+    [
+      "arke.exe",
+      "Arke"
+    ]
+  ],
+  "pre_uninstall": [
+    "if (Test-Path -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Arke.lnk\") { Remove-Item -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Arke.lnk\" -Force }"
+  ],
+  "checkver": {
+    "url": "https://github.com/iceblyte/portable-releases/releases.atom",
+    "regex": "arke-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/iceblyte/portable-releases/releases/download/arke-v$version/arke-v$version-windows-x64.zip",
+    "hash": {
+      "url": "https://github.com/iceblyte/portable-releases/releases/download/arke-v$version/SHA256SUMS.txt",
+      "regex": "([a-fA-F0-9]{64})\\s+$basename"
+    },
+    "extract_dir": "arke-v$version-windows-x64"
+  }
+}
