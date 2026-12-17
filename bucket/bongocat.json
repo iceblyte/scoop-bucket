@@ -7,7 +7,8 @@
     "Data is stored in the Scoop persist directory: %USERPROFILE%\\scoop\\persist\\bongocat\\data (or your custom Scoop root).",
     "Start at login is managed in Settings through a Startup folder shortcut (BongoCat.lnk), not the registry.",
     "Update with: scoop update bongocat",
-    "Updates for this installation are managed by Scoop; the built-in updater only points to scoop update bongocat and does not download updates itself."
+    "Updates for this installation are managed by Scoop; the built-in updater only points to scoop update bongocat and does not download updates itself.",
+    "When the administrator prompt appears, choose Later to keep the installation self-contained. Ticking \"Run this program as an administrator\" in the Compatibility properties writes a flag under HKCU\\Software\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\Layers that persists after scoop uninstall; uncheck it to remove that trace."
   ],
   "url": "https://github.com/iceblyte/portable-releases/releases/download/bongocat-v2.4.1/bongocat-v2.4.1-windows-x64.zip",
   "hash": "6dc1b36d4fd3e62c2e29632766fa4425c27efb89dc2585e097d284885205d354",

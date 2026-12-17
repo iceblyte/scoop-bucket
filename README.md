@@ -106,13 +106,21 @@ AGPL-3.0-or-later corresponding source archive.
 `Scoop Apps\BongoCat.lnk` Start menu shortcut. Start at login is optional and uses the
 `BongoCat.lnk` shortcut in the Startup folder (never the registry); `pre_uninstall` removes it.
 Its built-in update check detects Scoop and points to `scoop update bongocat`; portable copies
-update from `portable-releases`.
+update from `portable-releases`. BongoCat shows an administrator prompt on first launch because
+elevated windows do not send input to non-elevated apps: choose **Later** to keep the install
+self-contained. The app itself writes no registry values, but enabling **Properties → Compatibility
+→ Run this program as an administrator** makes Windows store a compatibility flag under
+`HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers` that survives
+`scoop uninstall`; uncheck it to remove that trace.
 
 `bongocat-c` behaves the same way for the C/SDL3 build: data is in
 `%USERPROFILE%\scoop\persist\bongocat-c\data`, the Start menu shortcut is `Scoop Apps\BongoCat C.lnk`,
 start at login uses `BongoCat C.lnk` in the Startup folder (removed by `pre_uninstall`), and the
 built-in updater points Scoop installations to `scoop update bongocat-c`. The release assets include
-the AGPL-3.0-only corresponding source archive.
+the AGPL-3.0-only corresponding source archive. BongoCat C does not require administrator privileges
+and shows no elevation prompt; manually running it as administrator keeps data in the persist folder.
+Enabling a Compatibility "Run this program as an administrator" flag still creates the same
+`AppCompatFlags\Layers` registry entry outside the app, so uncheck it for a clean uninstall.
 
 ## Release assets
 

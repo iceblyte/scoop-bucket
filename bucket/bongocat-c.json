@@ -8,6 +8,7 @@
     "Start at login is managed in Preferences through a Startup folder shortcut (BongoCat C.lnk), not the registry.",
     "Update with: scoop update bongocat-c",
     "Updates for this installation are managed by Scoop; the built-in updater only points to scoop update bongocat-c and does not download updates itself.",
+    "BongoCat C does not require administrator privileges and shows no elevation prompt. Enabling \"Run this program as an administrator\" in the Compatibility properties writes an AppCompatFlags\\Layers registry entry outside the app; uncheck it for a clean uninstall.",
     "License: AGPL-3.0-only. The corresponding source archive (bongocat-c-v1.15.0-source.zip) is published with the release assets."
   ],
   "url": "https://github.com/iceblyte/portable-releases/releases/download/bongocat-c-v1.15.0/bongocat-c-v1.15.0-windows-x64.zip",

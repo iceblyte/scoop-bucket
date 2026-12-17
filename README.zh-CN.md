@@ -77,11 +77,18 @@ Scoop 不管理开机启动项。如需开机启动，请在 `shell:startup` 中
 `%USERPROFILE%\scoop\persist\bongocat\data`，`scoop update` 不会覆盖。manifest 的 `shortcuts` 会在
 `Scoop Apps` 中创建 `BongoCat.lnk` 开始菜单快捷方式。开机自启通过 Startup 文件夹中的 `BongoCat.lnk`
 实现（不写注册表），`pre_uninstall` 卸载时删除。内置检查更新识别 Scoop 后仅提示执行
-`scoop update bongocat`；便携版则从 `portable-releases` 更新。
+`scoop update bongocat`；便携版则从 `portable-releases` 更新。BongoCat 首次启动会弹出管理员权限
+提示（管理员窗口不会把输入传给普通权限进程）：选择「稍后设置」即可保持安装自包含。应用本身不写
+注册表，但若在「属性 → 兼容性」中勾选「以管理员身份运行此程序」，Windows 会在注册表
+`HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers` 中保存兼容性标记，该标记
+在 `scoop uninstall` 后仍会保留；取消勾选即可清除这项痕迹。
 
 `bongocat-c` 是 C/SDL3 版本，数据位于 `%USERPROFILE%\scoop\persist\bongocat-c\data`，开始菜单快捷方式为
 `Scoop Apps\BongoCat C.lnk`，开机自启使用 Startup 文件夹中的 `BongoCat C.lnk`（`pre_uninstall` 清理），
 内置更新识别 Scoop 后仅提示 `scoop update bongocat-c`。发布资产包含 AGPL-3.0-only 对应源码归档。
+BongoCat C 不要求管理员权限，也不会弹出管理员权限提示；手动以管理员身份运行仍会把数据保存在
+persist 目录。若勾选兼容性中的「以管理员身份运行此程序」，同样会在应用目录之外生成
+`AppCompatFlags\Layers` 注册表项；为了卸载后无痕，请保持不勾选。
 
 ## 发布资产
 
