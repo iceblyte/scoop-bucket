@@ -32,6 +32,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 
 | Manifest | Description |
 | --- | --- |
+| `arke` | Arke 0.13.2, a fast GPU-rendered file explorer for Windows 10/11 x64 (portable build) |
 | `autosignbjmf` | 班级魔方自动签到 1.3.1 for Windows 10/11 x64 (tray resident, GPS check-in) |
 | `myfinder-device-battery` | Portable offline build of MyFinder Device Battery 1.4.3 for Windows 10/11 x64 |
 | `openidea` | OpenIDEA 0.1.60, an open-source IDE inspired by IntelliJ IDEA, for Windows x64 |
@@ -79,6 +80,13 @@ keeps its optional start-at-login shortcut in the Startup folder (never the regi
 enabled in Settings and removed by `pre_uninstall`), and exposes its bundled CLI as the
 `nexttodo` shim through `bin`. Its built-in updater detects Scoop and points to
 `scoop update nexttodo`.
+
+`arke` uses `persist: data`, so settings, logs, caches and updates live in
+`%USERPROFILE%\scoop\persist\arke\data` and survive `scoop update`. The manifest's `shortcuts`
+entry creates the `Scoop Apps\Arke.lnk` Start menu shortcut. Start at login is optional and
+implemented in Settings with a Startup folder shortcut (`Arke.lnk`, never the registry), which
+`pre_uninstall` removes on uninstall. Its built-in update check detects Scoop and only points to
+`scoop update arke`. The release assets include the AGPL-3.0 corresponding source archive.
 
 ## Release assets
 

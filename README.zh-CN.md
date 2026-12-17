@@ -29,6 +29,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 
 | 清单 | 说明 |
 | --- | --- |
+| `arke` | Arke 0.13.2（快速 GPU 渲染的 Windows 文件管理器）Windows 10/11 x64 便携版 |
 | `autosignbjmf` | 班级魔方自动签到 1.3.1，Windows 10/11 x64（托盘常驻、GPS 定位签到） |
 | `myfinder-device-battery` | MyFinder Device Battery 1.4.3 的 Windows 10/11 x64 便携离线构建 |
 | `openidea` | OpenIDEA 0.1.60（开源 IntelliJ IDEA 风格 IDE）Windows x64 版 |
@@ -64,6 +65,8 @@ Scoop 不管理开机启动项。如需开机启动，请在 `shell:startup` 中
 `autosignbjmf` 使用 `persist: data`，配置与日志存放在 `%USERPROFILE%\scoop\persist\autosignbjmf\data`（或自定义 Scoop 根目录），`scoop update` 不会覆盖。首次运行会自己创建开始菜单启动快捷方式（默认开启，可在设置中关闭）；manifest 的 `pre_uninstall` 会在 Scoop 卸载时删除该快捷方式。
 
 `nexttodo` 同样使用 `persist: data`（数据位于 `%USERPROFILE%\scoop\persist\nexttodo\data`），可选的登录时启动通过 Startup 文件夹快捷方式实现（不写注册表，在设置中开关，`pre_uninstall` 卸载时清理），并通过 `bin` 把随包的命令行暴露为 `nexttodo` shim。内置检查更新识别 Scoop 安装后只提示使用 `scoop update nexttodo`。
+
+`arke` 也使用 `persist: data`，设置、日志、缓存与更新存放在 `%USERPROFILE%\scoop\persist\arke\data`，`scoop update` 不会覆盖。manifest 的 `shortcuts` 会在 `Scoop Apps` 中创建 `Arke.lnk` 开始菜单快捷方式。开机自启在设置中可选开启，通过 Startup 文件夹中的 `Arke.lnk` 实现（不写注册表），`pre_uninstall` 会在卸载时删除该快捷方式。内置检查更新识别 Scoop 安装后仅提示执行 `scoop update arke`。发布资产包含 AGPL-3.0 对应源码归档。
 
 ## 发布资产
 
