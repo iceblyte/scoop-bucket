@@ -1,0 +1,37 @@
+{
+  "version": "2.4.1",
+  "description": "Live2D desktop pet that reacts to keyboard, mouse and gamepad input, built with Rust and GPUI (portable Windows build).",
+  "homepage": "https://github.com/iceblyte/bongocat",
+  "license": "Apache-2.0",
+  "notes": [
+    "Data is stored in the Scoop persist directory: %USERPROFILE%\\scoop\\persist\\bongocat\\data (or your custom Scoop root).",
+    "Start at login is managed in Settings through a Startup folder shortcut (BongoCat.lnk), not the registry.",
+    "Update with: scoop update bongocat",
+    "Updates for this installation are managed by Scoop; the built-in updater only points to scoop update bongocat and does not download updates itself."
+  ],
+  "url": "https://github.com/iceblyte/portable-releases/releases/download/bongocat-v2.4.1/bongocat-v2.4.1-windows-x64.zip",
+  "hash": "6dc1b36d4fd3e62c2e29632766fa4425c27efb89dc2585e097d284885205d354",
+  "extract_dir": "bongocat-v2.4.1-windows-x64",
+  "persist": "data",
+  "shortcuts": [
+    [
+      "bongocat-app.exe",
+      "BongoCat"
+    ]
+  ],
+  "pre_uninstall": [
+    "if (Test-Path -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\BongoCat.lnk\") { Remove-Item -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\BongoCat.lnk\" -Force }"
+  ],
+  "checkver": {
+    "url": "https://github.com/iceblyte/portable-releases/releases.atom",
+    "regex": "bongocat-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/iceblyte/portable-releases/releases/download/bongocat-v$version/bongocat-v$version-windows-x64.zip",
+    "hash": {
+      "url": "https://github.com/iceblyte/portable-releases/releases/download/bongocat-v$version/SHA256SUMS.txt",
+      "regex": "([a-fA-F0-9]{64})\\s+$basename"
+    },
+    "extract_dir": "bongocat-v$version-windows-x64"
+  }
+}

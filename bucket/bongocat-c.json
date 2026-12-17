@@ -1,0 +1,38 @@
+{
+  "version": "1.15.0",
+  "description": "Live2D desktop pet built with C, SDL3 and OpenGL that reacts to keyboard and mouse input (portable Windows build).",
+  "homepage": "https://github.com/iceblyte/bongocat-c",
+  "license": "AGPL-3.0-only",
+  "notes": [
+    "Data is stored in the Scoop persist directory: %USERPROFILE%\\scoop\\persist\\bongocat-c\\data (or your custom Scoop root).",
+    "Start at login is managed in Preferences through a Startup folder shortcut (BongoCat C.lnk), not the registry.",
+    "Update with: scoop update bongocat-c",
+    "Updates for this installation are managed by Scoop; the built-in updater only points to scoop update bongocat-c and does not download updates itself.",
+    "License: AGPL-3.0-only. The corresponding source archive (bongocat-c-v1.15.0-source.zip) is published with the release assets."
+  ],
+  "url": "https://github.com/iceblyte/portable-releases/releases/download/bongocat-c-v1.15.0/bongocat-c-v1.15.0-windows-x64.zip",
+  "hash": "9d4b750deca95eb98485dc6b94267930c1116e0b5dfee68cf075c2c4f0d6660d",
+  "extract_dir": "bongocat-c-v1.15.0-windows-x64",
+  "persist": "data",
+  "shortcuts": [
+    [
+      "BongoCat.exe",
+      "BongoCat C"
+    ]
+  ],
+  "pre_uninstall": [
+    "if (Test-Path -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\BongoCat C.lnk\") { Remove-Item -LiteralPath \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\BongoCat C.lnk\" -Force }"
+  ],
+  "checkver": {
+    "url": "https://github.com/iceblyte/portable-releases/releases.atom",
+    "regex": "bongocat-c-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/iceblyte/portable-releases/releases/download/bongocat-c-v$version/bongocat-c-v$version-windows-x64.zip",
+    "hash": {
+      "url": "https://github.com/iceblyte/portable-releases/releases/download/bongocat-c-v$version/SHA256SUMS.txt",
+      "regex": "([a-fA-F0-9]{64})\\s+$basename"
+    },
+    "extract_dir": "bongocat-c-v$version-windows-x64"
+  }
+}

@@ -32,6 +32,8 @@ scoop uninstall iceblyte/myfinder-device-battery
 | `arke` | Arke 0.13.2（快速 GPU 渲染的 Windows 文件管理器）Windows 10/11 x64 便携版 |
 | `argus` | Argus 0.8.0（Windows 任务管理器）Windows 10/11 x64 便携版 |
 | `autosignbjmf` | 班级魔方自动签到 1.3.3，Windows 10/11 x64（托盘常驻、GPS 定位签到） |
+| `bongocat` | BongoCat 2.4.1（Live2D 桌面陪伴应用）Windows x64 便携版 |
+| `bongocat-c` | BongoCat C 1.15.0（C/SDL3 版 Live2D 桌面陪伴应用）Windows x64 便携版 |
 | `myfinder-device-battery` | MyFinder Device Battery 1.4.3 的 Windows 10/11 x64 便携离线构建 |
 | `openidea` | OpenIDEA 0.1.60（开源 IntelliJ IDEA 风格 IDE）Windows x64 版 |
 | `nexttodo` | NextTodo 1.0.970（以先后关系为核心的待办应用）Windows x64 便携版 |
@@ -70,6 +72,16 @@ Scoop 不管理开机启动项。如需开机启动，请在 `shell:startup` 中
 `arke` 也使用 `persist: data`，设置、日志、缓存与更新存放在 `%USERPROFILE%\scoop\persist\arke\data`，`scoop update` 不会覆盖。manifest 的 `shortcuts` 会在 `Scoop Apps` 中创建 `Arke.lnk` 开始菜单快捷方式。开机自启在设置中可选开启，通过 Startup 文件夹中的 `Arke.lnk` 实现（不写注册表），`pre_uninstall` 会在卸载时删除该快捷方式。内置检查更新识别 Scoop 安装后仅提示执行 `scoop update arke`。发布资产包含 AGPL-3.0 对应源码归档。
 
 `argus` 使用 `persist: data`，设置、历史、日志与更新缓存存放在 `%USERPROFILE%\scoop\persist\argus\data`，`scoop update` 不会覆盖。manifest 的 `shortcuts` 会在 `Scoop Apps` 中创建 `Argus.lnk` 开始菜单快捷方式。开机自启在设置中可选开启，通过 Startup 文件夹中的 `Argus.lnk` 实现（不写注册表），`pre_uninstall` 会在卸载时删除该快捷方式。便携/Scoop 模式下特权服务、管理员运行、任务管理器替换与内核传感器默认不启用且不主动引导；手动启用时会提示会在程序目录外留下持久痕迹。内置检查更新识别 Scoop 安装后仅提示执行 `scoop update argus`。发布资产包含 AGPL-3.0-or-later 对应源码归档。
+
+`bongocat` 使用 `persist: data`，配置、模型、日志与更新缓存存放在
+`%USERPROFILE%\scoop\persist\bongocat\data`，`scoop update` 不会覆盖。manifest 的 `shortcuts` 会在
+`Scoop Apps` 中创建 `BongoCat.lnk` 开始菜单快捷方式。开机自启通过 Startup 文件夹中的 `BongoCat.lnk`
+实现（不写注册表），`pre_uninstall` 卸载时删除。内置检查更新识别 Scoop 后仅提示执行
+`scoop update bongocat`；便携版则从 `portable-releases` 更新。
+
+`bongocat-c` 是 C/SDL3 版本，数据位于 `%USERPROFILE%\scoop\persist\bongocat-c\data`，开始菜单快捷方式为
+`Scoop Apps\BongoCat C.lnk`，开机自启使用 Startup 文件夹中的 `BongoCat C.lnk`（`pre_uninstall` 清理），
+内置更新识别 Scoop 后仅提示 `scoop update bongocat-c`。发布资产包含 AGPL-3.0-only 对应源码归档。
 
 ## 发布资产
 
