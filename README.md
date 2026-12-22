@@ -28,6 +28,16 @@ scoop update iceblyte/myfinder-device-battery
 scoop uninstall iceblyte/myfinder-device-battery
 ```
 
+BatteryHub quick start:
+
+```powershell
+scoop install iceblyte/batteryhub
+scoop update batteryhub
+scoop uninstall iceblyte/batteryhub
+```
+
+BatteryHub stores its settings and history in Scoop's persist folder (`persist\batteryhub\data`), creates its Start menu shortcut under `Scoop Apps`, and enables autostart through a Startup-folder shortcut rather than the registry.
+
 ## Available manifests
 
 | Manifest | Description |

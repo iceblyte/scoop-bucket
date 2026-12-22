@@ -25,6 +25,16 @@ scoop update iceblyte/myfinder-device-battery
 scoop uninstall iceblyte/myfinder-device-battery
 ```
 
+BatteryHub 快速开始：
+
+```powershell
+scoop install iceblyte/batteryhub
+scoop update batteryhub
+scoop uninstall iceblyte/batteryhub
+```
+
+BatteryHub 的设置和历史数据保存在 Scoop 的 persist 目录（`persist\batteryhub\data`），开始菜单快捷方式位于 `Scoop Apps`，开机自启通过 Startup 文件夹快捷方式实现，不写入注册表。
+
 ## 可用清单
 
 | 清单 | 说明 |
