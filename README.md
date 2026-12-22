@@ -35,6 +35,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 | `arke` | Arke 0.13.2, a fast GPU-rendered file explorer for Windows 10/11 x64 (portable build) |
 | `argus` | Argus 0.8.0, a Windows task manager, for Windows 10/11 x64 (portable build) |
 | `autosignbjmf` | 班级魔方自动签到 1.3.3 for Windows 10/11 x64 (tray resident, GPS check-in) |
+| `batteryhub` | BatteryHub 1.1.5, taskbar battery levels for wireless mice, headsets, keyboards and controllers (Windows x64 portable build) |
 | `bongocat` | BongoCat 2.4.1, a Live2D desktop companion (Windows x64 portable build) |
 | `bongocat-c` | BongoCat C 1.15.0, the C/SDL3 Live2D desktop companion (Windows x64 portable build) |
 | `myfinder-device-battery` | Portable offline build of MyFinder Device Battery 1.4.3 for Windows 10/11 x64 |
@@ -101,6 +102,13 @@ replacement and kernel sensors are disabled and not promoted in portable/Scoop m
 enabling them warns that they leave persistent traces outside the app folder. Its built-in update
 check detects Scoop and only shows `scoop update argus`. The release assets include the
 AGPL-3.0-or-later corresponding source archive.
+
+`batteryhub` uses `persist: data`, so settings, battery history and the status snapshot live in
+`%USERPROFILE%\scoop\persist\batteryhub\data` and survive `scoop update`. The manifest creates the
+`Scoop Apps\BatteryHub.lnk` Start menu shortcut. Start with Windows is optional and uses the
+`BatteryHub.lnk` shortcut in the Startup folder (never the registry); `pre_uninstall` removes it.
+Its built-in update check detects Scoop and only shows `scoop update batteryhub`; portable copies
+update from `portable-releases`. The release assets include the GPL-3.0-only corresponding source archive.
 
 `bongocat` uses `persist: data`, so configuration, models, logs and update staging live in
 `%USERPROFILE%\scoop\persist\bongocat\data` and survive `scoop update`. The manifest creates the
