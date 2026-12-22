@@ -36,6 +36,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 | `bongocat-c` | BongoCat C 1.15.0（C/SDL3 版 Live2D 桌面陪伴应用）Windows x64 便携版 |
 | `myfinder-device-battery` | MyFinder Device Battery 1.4.3 的 Windows 10/11 x64 便携离线构建 |
 | `openidea` | OpenIDEA 0.1.60（开源 IntelliJ IDEA 风格 IDE）Windows x64 版 |
+| `orca` | Orca 1.4.318（Agent 开发环境 / Electron 桌面 IDE）Windows x64 便携版 |
 | `nexttodo` | NextTodo 1.0.970（以先后关系为核心的待办应用）Windows x64 便携版 |
 
 `autosignbjmf` 示例：
@@ -89,6 +90,13 @@ Scoop 不管理开机启动项。如需开机启动，请在 `shell:startup` 中
 BongoCat C 不要求管理员权限，也不会弹出管理员权限提示；手动以管理员身份运行仍会把数据保存在
 persist 目录。若勾选兼容性中的「以管理员身份运行此程序」，同样会在应用目录之外生成
 `AppCompatFlags\Layers` 注册表项；为了卸载后无痕，请保持不勾选。
+
+`orca` 使用 `persist: data`，Electron 用户数据、日志、崩溃转储、更新暂存以及 `.orca` 状态目录存放在
+`%USERPROFILE%\scoop\persist\orca\data`，`scoop update` 不会覆盖。manifest 的 `shortcuts` 会在
+`Scoop Apps` 中创建 `Orca.lnk` 开始菜单快捷方式。Orca 本身没有开机自启选项，因此本次构建不添加快捷方式。
+便携/Scoop 版不会注册 `orca://` 协议，也不会写入 Windows 用户 `PATH`（命令行请直接运行程序目录下的
+`resources\bin\orca.exe`），Windows daemon host 运行时也保存在 `data\daemon-host`。内置检查更新识别
+Scoop 后仅提示执行 `scoop update orca`；便携版则从 `portable-releases` 更新。许可证：MIT。
 
 ## 发布资产
 

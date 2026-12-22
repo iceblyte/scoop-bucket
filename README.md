@@ -39,6 +39,7 @@ scoop uninstall iceblyte/myfinder-device-battery
 | `bongocat-c` | BongoCat C 1.15.0, the C/SDL3 Live2D desktop companion (Windows x64 portable build) |
 | `myfinder-device-battery` | Portable offline build of MyFinder Device Battery 1.4.3 for Windows 10/11 x64 |
 | `openidea` | OpenIDEA 0.1.60, an open-source IDE inspired by IntelliJ IDEA, for Windows x64 |
+| `orca` | Orca 1.4.318, an agentic development environment (Electron desktop IDE), for Windows x64 (portable build) |
 | `nexttodo` | NextTodo 1.0.970, a dependency-based task manager for Windows x64 (portable build) |
 
 Scoop example for `autosignbjmf`:
@@ -121,6 +122,15 @@ the AGPL-3.0-only corresponding source archive. BongoCat C does not require admi
 and shows no elevation prompt; manually running it as administrator keeps data in the persist folder.
 Enabling a Compatibility "Run this program as an administrator" flag still creates the same
 `AppCompatFlags\Layers` registry entry outside the app, so uncheck it for a clean uninstall.
+
+`orca` uses `persist: data`, so the Electron user data, logs, crash dumps, update staging and the
+`.orca` state directory live in `%USERPROFILE%\scoop\persist\orca\data` and survive
+`scoop update`. The manifest's `shortcuts` entry creates the `Scoop Apps\Orca.lnk` Start menu
+shortcut. Orca has no built-in start-at-login option, so this build adds no Startup shortcut.
+Portable and Scoop builds do not register the `orca://` URL protocol, do not write the Windows
+user `PATH` (run `resources\bin\orca.exe` from the app folder instead), and keep Windows daemon
+host runtimes under `data\daemon-host`. Its built-in update check detects Scoop and only shows
+`scoop update orca`; portable copies update from `portable-releases`. License: MIT.
 
 ## Release assets
 

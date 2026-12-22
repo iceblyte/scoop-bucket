@@ -1,0 +1,35 @@
+{
+  "version": "1.4.318",
+  "description": "Agentic development environment (Electron desktop IDE) with terminal, agents and editor (portable Windows build).",
+  "homepage": "https://github.com/iceblyte/orca",
+  "license": "MIT",
+  "notes": [
+    "Data is stored in the Scoop persist directory: %USERPROFILE%\\scoop\\persist\\orca\\data (or your custom Scoop root).",
+    "Orca has no built-in start-at-login option; this build does not add a Startup shortcut or registry entry.",
+    "Update with: scoop update orca",
+    "Updates for this installation are managed by Scoop; the built-in updater only points to scoop update orca and does not download updates itself.",
+    "Portable and Scoop builds do not register the orca:// URL protocol or write the Windows user PATH; run resources\\bin\\orca.exe from the app folder for the CLI."
+  ],
+  "url": "https://github.com/iceblyte/portable-releases/releases/download/orca-v1.4.318/orca-v1.4.318-windows-x64.zip",
+  "hash": "b015ae66f86f945d324a0d95c3a7fc2e5a924f015ee3803bd4f5900f2c1d3893",
+  "extract_dir": "orca-v1.4.318-windows-x64",
+  "persist": "data",
+  "shortcuts": [
+    [
+      "Orca.exe",
+      "Orca"
+    ]
+  ],
+  "checkver": {
+    "url": "https://github.com/iceblyte/portable-releases/releases.atom",
+    "regex": "orca-v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/iceblyte/portable-releases/releases/download/orca-v$version/orca-v$version-windows-x64.zip",
+    "hash": {
+      "url": "https://github.com/iceblyte/portable-releases/releases/download/orca-v$version/SHA256SUMS.txt",
+      "regex": "([a-fA-F0-9]{64})\\s+$basename"
+    },
+    "extract_dir": "orca-v$version-windows-x64"
+  }
+}
