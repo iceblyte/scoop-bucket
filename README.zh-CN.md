@@ -41,7 +41,7 @@ BatteryHub 的设置和历史数据保存在 Scoop 的 persist 目录（`persist
 | --- | --- |
 | `arke` | Arke 0.13.2（快速 GPU 渲染的 Windows 文件管理器）Windows 10/11 x64 便携版 |
 | `argus` | Argus 0.8.0（Windows 任务管理器）Windows 10/11 x64 便携版 |
-| `autosignbjmf` | 班级魔方自动签到 1.3.3，Windows 10/11 x64（托盘常驻、GPS 定位签到） |
+| `autosignbjmf` | 班级魔方自动签到 1.3.4，Windows 10/11 x64（托盘常驻、GPS 定位签到） |
 | `batteryhub` | BatteryHub 1.1.5（任务栏显示无线鼠标/耳机/键盘/手柄电量）Windows x64 便携版 |
 | `bongocat` | BongoCat 2.4.1（Live2D 桌面陪伴应用）Windows x64 便携版 |
 | `bongocat-c` | BongoCat C 1.15.0（C/SDL3 版 Live2D 桌面陪伴应用）Windows x64 便携版 |

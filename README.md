@@ -44,7 +44,7 @@ BatteryHub stores its settings and history in Scoop's persist folder (`persist\b
 | --- | --- |
 | `arke` | Arke 0.13.2, a fast GPU-rendered file explorer for Windows 10/11 x64 (portable build) |
 | `argus` | Argus 0.8.0, a Windows task manager, for Windows 10/11 x64 (portable build) |
-| `autosignbjmf` | 班级魔方自动签到 1.3.3 for Windows 10/11 x64 (tray resident, GPS check-in) |
+| `autosignbjmf` | 班级魔方自动签到 1.3.4 for Windows 10/11 x64 (tray resident, GPS check-in) |
 | `batteryhub` | BatteryHub 1.1.5, taskbar battery levels for wireless mice, headsets, keyboards and controllers (Windows x64 portable build) |
 | `bongocat` | BongoCat 2.4.1, a Live2D desktop companion (Windows x64 portable build) |
 | `bongocat-c` | BongoCat C 1.15.0, the C/SDL3 Live2D desktop companion (Windows x64 portable build) |

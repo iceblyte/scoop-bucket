@@ -1,5 +1,5 @@
 {
-  "version": "1.3.3",
+  "version": "1.3.4",
   "description": "Windows desktop auto sign-in client for 班级魔方 (GPS check-in, tray resident, multi-account).",
   "homepage": "https://github.com/iceblyte/AutoSignBJMF",
   "license": "MIT",
@@ -9,9 +9,9 @@
     "Update with: scoop update autosignbjmf",
     "This build does not use the built-in updater; Scoop manages updates."
   ],
-  "url": "https://github.com/iceblyte/portable-releases/releases/download/autosignbjmf-v1.3.3/autosignbjmf-v1.3.3-windows-x64.zip",
-  "hash": "53a104f6350c44206f2b32e206bd85a7f869082b9442017f1bb03855a4d0586e",
-  "extract_dir": "autosignbjmf-v1.3.3-windows-x64",
+  "url": "https://github.com/iceblyte/portable-releases/releases/download/autosignbjmf-v1.3.4/autosignbjmf-v1.3.4-windows-x64.zip",
+  "hash": "71929ba18ba89b6d4bf867011a113b40acb6b9c306417c3715e38395dbe9dfd3",
+  "extract_dir": "autosignbjmf-v1.3.4-windows-x64",
   "persist": "data",
   "shortcuts": [
     [
